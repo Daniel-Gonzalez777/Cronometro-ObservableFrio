@@ -1,0 +1,150 @@
+.cronometro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  padding: 20px;
+  font-family: 'Roboto Mono', 'Courier New', monospace;
+}
+
+.titulo {
+  font-size: 2rem;
+  font-weight: 400;
+  margin: 0 0 60px 0;
+  color: #ffffff;
+  letter-spacing: 3px;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+  text-align: center;
+  opacity: 0.9;
+}
+
+h2 {
+  font-size: 5.5rem;
+  font-weight: 300;
+  margin: 0 0 80px 0;
+  color: #ffffff;
+  letter-spacing: 8px;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+  font-variant-numeric: tabular-nums;
+}
+
+.botones {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.botones button {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3),
+              0 2px 5px rgba(0, 0, 0, 0.2);
+  position: relative;
+  overflow: hidden;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.botones button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.botones button:active::before {
+  width: 300px;
+  height: 300px;
+}
+
+.botones button:first-child {
+  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+  color: white;
+}
+
+.botones button:first-child:hover:not(:disabled) {
+  background: linear-gradient(135deg, #5CBF60 0%, #4CAF50 100%);
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4),
+              0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.botones button:last-child {
+  background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+  color: white;
+}
+
+.botones button:last-child:hover:not(:disabled) {
+  background: linear-gradient(135deg, #ef5350 0%, #f44336 100%);
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 6px 20px rgba(244, 67, 54, 0.4),
+              0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.botones button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: scale(0.95);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.botones button:disabled::before {
+  display: none;
+}
+
+/* Efecto de pulso cuando está corriendo */
+.cronometro h2.corriendo {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+  }
+  50% {
+    opacity: 0.95;
+    text-shadow: 0 0 35px rgba(76, 175, 80, 0.6);
+  }
+}
+
+/* Responsive para móviles */
+@media (max-width: 480px) {
+  .titulo {
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    margin-bottom: 40px;
+  }
+
+  h2 {
+    font-size: 4rem;
+    letter-spacing: 4px;
+    margin-bottom: 60px;
+  }
+
+  .botones {
+    gap: 20px;
+  }
+
+  .botones button {
+    width: 70px;
+    height: 70px;
+    font-size: 0.8rem;
+  }
+}

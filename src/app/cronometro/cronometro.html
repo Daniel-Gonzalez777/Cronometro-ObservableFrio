@@ -1,0 +1,8 @@
+<div class="cronometro">
+  <h1 class="titulo">Mi Cronómetro Observable - Daniel</h1>
+  <h2 [class.corriendo]="corriendo()">{{ texto() }}</h2>
+  <div class="botones">
+    <button (click)="iniciar()" [disabled]="corriendo()">Iniciar</button>
+    <button (click)="reiniciar()">Reiniciar</button>
+  </div>
+</div>
